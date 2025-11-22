@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Bharat Mining</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        :root { --primary: #1e40af; --secondary: #22c55e; --dark: #0f172a; --light: #f8fafc; }
+        
+        body { background: #0f172a; color: #f8fafc; }
+        .navbar { background: linear-gradient(135deg, #1e40af, #1e3a8a); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: white; display: flex; align-items: center; gap: 10px; }
+        .dashboard-container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        
+        .welcome-section { text-align: center; margin-bottom: 3rem; padding: 2rem; background: linear-gradient(135deg, #1e293b, #1e40af); border-radius: 15px; }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: #1e293b; padding: 1.5rem; border-radius: 10px; text-align: center; border: 1px solid #334155; }
+        .stat-number { font-size: 2rem; font-weight: bold; color: #22c55e; display: block; }
+        
+        .btn { padding: 12px 24px; background: #22c55e; color: white; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-block; font-weight: 600; transition: all 0.3s; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(34, 197, 94, 0.3); }
+        
+        .referral-section { background: linear-gradient(135deg, #7e22ce, #3b82f6); padding: 1.5rem; border-radius: 15px; margin: 2rem 0; text-align: center; }
+        
+        .investment-section { background: #1e293b; padding: 2rem; border-radius: 15px; margin-top: 2rem; }
+        
+        .payment-schedule { background: #1e293b; padding: 2rem; border-radius: 15px; margin: 2rem 0; }
+        .payment-item { display: flex; justify-content: space-between; padding: 1rem; border-bottom: 1px solid #334155; }
+        .payment-item:last-child { border-bottom: none; }
+        
+        .quick-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 2rem 0; }
+        .action-card { background: #1e293b; padding: 1.5rem; border-radius: 10px; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .action-card:hover { transform: translateY(-5px); background: #1e40af; }
+        
+        @media (min-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(4, 1fr); }
+            .quick-actions { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-mountain"></i> Bharat Mining</div>
+        <button class="btn" onclick="logout()" style="background: #dc2626;">Logout</button>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1>Welcome to Your Dashboard! 🎉</h1>
+            <p>Your ₹50 signup bonus has been credited! Start your investment journey now.</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number">₹<span id="accountBalance">50</span></span>
+                <p>Account Balance</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">₹<span id="totalEarned">0</span></span>
+                <p>Total Earned</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number"><span id="activePlans">0</span></span>
+                <p>Active Plans</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">₹<span id="referralEarnings">0</span></span>
+                <p>Referral Earnings</p>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="action-card" onclick="window.location.href='index.html#plans'">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">💰</div>
+                <h3>Invest Now</h3>
+            </div>
+            <div class="action-card" onclick="showReferral()">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">👥</div>
+                <h3>Refer & Earn</h3>
+            </div>
+            <div class="action-card" onclick="showWithdraw()">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏧</div>
+                <h3>Withdraw</h3>
+            </div>
+            <div class="action-card" onclick="showSupport()">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">💬</div>
+                <h3>Support</h3>
+            </div>
+        </div>
+
+        <!-- Referral Section -->
+        <div class="referral-section">
+            <h2>🎁 Earn Unlimited with Referrals!</h2>
+            <p>Share your code and earn 15% commission on every referral</p>
+            <div style="background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 10px; margin: 1rem 0;">
+                <div style="font-size: 1.1rem; margin-bottom: 0.5rem;">Your Personal Referral Code:</div>
+                <div style="background: white; color: black; padding: 12px; border-radius: 8px; font-size: 1.2rem; font-weight: bold; letter-spacing: 2px;">
+                    BHARAT500
+                </div>
+                <div style="margin-top: 0.5rem; font-size: 0.9rem;">
+                    You earn ₹75 on every ₹500 investment by your referrals!
+                </div>
+            </div>
+            <button class="btn" style="background: white; color: #7e22ce;" onclick="shareReferral()">
+                📤 Share Code & Earn
+            </button>
+        </div>
+
+        <!-- Investment Section -->
+        <div class="investment-section">
+            <h2>📊 Your Investments</h2>
+            <p id="noInvestments">You haven't made any investments yet. Start with just ₹500!</p>
+            <div id="investmentsList"></div>
+            <br>
+            <a href="index.html#plans" class="btn">💰 Browse Investment Plans</a>
+        </div>
+
+        <!-- Payment Schedule -->
+        <div class="payment-schedule">
+            <h2>📅 Expected Payments</h2>
+            <p>When you invest ₹500 in Starter Plan:</p>
+            <div class="payment-item">
+                <span>Week 1</span>
+                <span style="color: #22c55e; font-weight: bold;">₹160</span>
+            </div>
+            <div class="payment-item">
+                <span>Week 2</span>
+                <span style="color: #22c55e; font-weight: bold;">₹160</span>
+            </div>
+            <div class="payment-item">
+                <span>Week 3</span>
+                <span style="color: #22c55e; font-weight: bold;">₹160</span>
+            </div>
+            <div class="payment-item">
+                <span>Week 4</span>
+                <span style="color: #22c55e; font-weight: bold;">₹160</span>
+            </div>
+            <div class="payment-item">
+                <span>Week 5</span>
+                <span style="color: #22c55e; font-weight: bold;">₹160</span>
+            </div>
+            <div class="payment-item" style="border-top: 2px solid #334155; font-weight: bold;">
+                <span>Total Returns</span>
+                <span style="color: #22c55e;">₹800</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in (basic check)
+        function checkAuth() {
+            // In real app, we would check Firebase auth
+            // For now, just basic check
+            console.log('User authenticated');
+        }
+
+        function logout() {
+            if(confirm('Are you sure you want to logout?')) {
+                alert('Logged out successfully!');
+                window.location.href = 'index.html';
+            }
+        }
+
+        function showReferral() {
+            alert('Share your referral code: BHARAT500\n\nYou earn 15% commission on every referral!');
+        }
+
+        function shareReferral() {
+            const message = "Join Bharat Mining - India's fastest growing mining platform! Use my code BHARAT500 to get ₹50 signup bonus and earn 60% returns in 5 weeks!";
+            if(navigator.share) {
+                navigator.share({
+                    title: 'Bharat Mining',
+                    text: message,
+                    url: window.location.href
+                });
+            } else {
+                prompt('Copy this message and share with friends:', message);
+            }
+        }
+
+        function showWithdraw() {
+            alert('Withdrawal feature will be available after your first investment is completed.');
+        }
+
+        function showSupport() {
+            const phone = "919876543210";
+            const message = "Hello! I need support with my Bharat Mining account.";
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            
+            // Update live data (simulated)
+            setInterval(() => {
+                // Simulate referral earnings updates
+                const currentEarnings = parseInt(document.getElementById('referralEarnings').textContent);
+                if(Math.random() > 0.8) { // 20% chance of new referral
+                    document.getElementById('referralEarnings').textContent = currentEarnings + 75;
+                }
+            }, 10000);
+        });
+    </script>
+</body>
+</html>
